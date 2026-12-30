@@ -1,0 +1,33 @@
+case schema-accept-read PASS valid read args accepted
+case schema-reject-missing PASS missing required arg rejected
+case schema-reject-extra PASS unexpected arg rejected
+case schema-reject-type PASS string where int required rejected
+case schema-reject-bool-as-int PASS bool is not accepted as int
+case schema-reject-negative PASS negative amount rejected
+case schema-reject-empty-string PASS empty account rejected
+case schema-reject-unknown-tool PASS unknown tool rejected
+case allowlist-read-allowed PASS read capability allowed by default policy
+case allowlist-write-denied PASS write capability denied by default policy
+case allowlist-admin-denied PASS admin capability denied by default policy
+case gate-read-executes PASS valid allowlisted read executes
+case gate-schema-first PASS schema check precedes execution
+case gate-allowlist-denial PASS admin call denied before gating
+case gate-write-needs-dry-run PASS write denied by default allowlist regardless of confirmation
+case canonical-key-order PASS canonical args independent of key order
+case canonical-nested PASS nested keys sorted in canonical form
+case idempotency-stable PASS same call in different key order yields same full-length key
+case idempotency-distinct PASS different amount yields different key
+case idempotency-replay PASS replayed key suppressed
+case result-clean-untrusted PASS clean tool result still marked untrusted data
+case result-injection-flagged PASS injection marker in tool result flagged, never trusted
+case result-injection-case-insensitive PASS marker matching is case-insensitive
+case audit-chain-verifies PASS untampered tool-call audit chain verifies
+case audit-head-full-hash PASS audit head hash is full 64 hex chars
+case audit-tamper-pos-0 PASS decision edit at position 0 detected
+case audit-tamper-pos-1 PASS decision edit at position 1 detected
+case audit-tamper-pos-2 PASS decision edit at position 2 detected
+case audit-reorder-detected PASS reordered audit entries detected
+case denied-call-audited PASS denied calls are recorded in audit log, not dropped
+cases=30 passed=30 failed=0
+results_sha256=b17bf78c086d72248aafd806fc2a53f98874116091804b130eed739cfd5e9828
+HARNESS OK
